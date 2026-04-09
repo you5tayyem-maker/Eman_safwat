@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة العلاقات الإعلامية | الهيئة الاتحادية للهوية والجنسية والجمارك وأمن المنافذ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #a58349;
+  --gold-light: #c9a96e;
+  --gold-pale: #f0e2c4;
+  --navy: #1a2e4a;
+  --navy-mid: #1e3555;
+  --navy-light: #254167;
+  --white: #fff;
+  --off-white: #F7F8FA;
+  --grey-light: #EDF0F5;
+  --grey: #8898B0;
+  --text-dark: #1a2e4a;
+  --text-mid: #3A5280;
+  --red: #C0392B;
+  --green: #27AE60;
+  --blue: #2980B9;
+  --orange: #E67E22;
+  --shadow-lg: 0 20px 60px rgba(26,46,74,0.18);
+  --shadow-md: 0 8px 30px rgba(26,46,74,0.12);
+  --shadow-sm: 0 2px 12px rgba(26,46,74,0.08);
+  --r: 14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Cairo","Tajawal",sans-serif;background:var(--off-white);color:var(--text-dark);direction:rtl;overflow-x:hidden;}
+body.ltr{direction:ltr;}
+
+/* ===== APP SHELL ===== */
+.app-shell{display:grid;grid-template-columns:260px 1fr;grid-template-rows:80px 1fr;min-height:100vh;}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,#a58349 0%,#b8944f 40%,#c9a55a 100%);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;position:sticky;top:0;z-index:100;
+  border-bottom:3px solid rgba(255,255,255,0.25);
+  box-shadow:0 4px 20px rgba(165,131,73,0.4);
+}
+.topbar-brand{display:flex;align-items:center;gap:14px;}
+.brand-logo img{height:52px;width:auto;object-fit:contain;display:block;filter:brightness(1.08);}
+.brand-divider{width:1.5px;height:44px;background:rgba(255,255,255,0.35);flex-shrink:0;}
+.brand-name{color:var(--white);font-size:13px;font-weight:700;line-height:1.45;max-width:260px;text-shadow:0 1px 3px rgba(0,0,0,0.15);}
+.brand-name span{display:block;font-size:10px;font-weight:500;opacity:0.88;margin-top:2px;letter-spacing:0.5px;}
+.topbar-center{flex:1;max-width:380px;margin:0 20px;}
+.search-bar{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);border-radius:22px;display:flex;align-items:center;padding:8px 16px;gap:10px;transition:all 0.2s;}
+.search-bar:hover{background:rgba(255,255,255,0.28);}
+.search-bar input{background:none;border:none;outline:none;color:var(--white);font-family:"Cairo",sans-serif;font-size:13px;width:100%;}
+.search-bar input::placeholder{color:rgba(255,255,255,0.6);}
+.topbar-actions{display:flex;align-items:center;gap:6px;}
+.lang-btn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.4);color:var(--white);font-family:"Cairo",sans-serif;font-size:12px;font-weight:700;padding:6px 13px;border-radius:20px;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.lang-btn:hover{background:rgba(255,255,255,0.3);}
+.topbar-btn{width:38px;height:38px;border-radius:9px;border:none;background:rgba(255,255,255,0.18);color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;transition:background 0.2s;}
+.topbar-btn:hover{background:rgba(255,255,255,0.3);}
+.badge{position:absolute;top:5px;left:5px;width:16px;height:16px;background:var(--red);border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;border:2px solid #a58349;}
+.user-chip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.18);border-radius:26px;padding:5px 14px 5px 8px;cursor:pointer;border:1px solid rgba(255,255,255,0.3);transition:all 0.2s;}
+.user-chip:hover{background:rgba(255,255,255,0.28);}
+.user-avatar{width:32px;height:32px;background:rgba(255,255,255,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gold);}
+.user-info{text-align:right;}
+.user-name{color:var(--white);font-size:13px;font-weight:600;line-height:1.2;}
+.user-role{color:rgba(255,255,255,0.8);font-size:10px;}
+
+/* ===== SIDEBAR ===== */
+.sidebar{background:#a58349;overflow-y:auto;padding:18px 0;border-left:1px solid rgba(255,255,255,0.12);}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:3px;}
+.nav-section{padding:0 12px;margin-bottom:6px;}
+.nav-section-title{color:rgba(255,255,255,0.55);font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:12px 10px 7px;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:9px;cursor:pointer;transition:all 0.2s;color:rgba(255,255,255,0.75);font-size:13px;font-weight:500;margin-bottom:2px;}
+.nav-item:hover{background:rgba(255,255,255,0.15);color:var(--white);}
+.nav-item.active{background:rgba(255,255,255,0.22);color:var(--white);border:1px solid rgba(255,255,255,0.3);}
+.nav-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;background:rgba(255,255,255,0.12);flex-shrink:0;}
+.nav-item.active .nav-icon{background:rgba(255,255,255,0.2);}
+.nav-badge{margin-right:auto;background:rgba(255,255,255,0.9);color:var(--gold);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;}
+.nav-badge.red{background:var(--red);color:white;}
+.nav-badge.green{background:var(--green);color:white;}
+
+/* ===== MAIN ===== */
+.main{overflow-y:auto;padding:26px 30px;background:var(--off-white);display:none;}
+.main.active{display:block;}
+.main::-webkit-scrollbar{width:5px;}
+.main::-webkit-scrollbar-thumb{background:#d0d7e5;border-radius:5px;}
+
+/* ===== DASHBOARD ELEMENTS ===== */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;animation:fadeDown 0.4s ease;}
+.page-title{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-0.4px;}
+.page-subtitle{color:var(--grey);font-size:13px;margin-top:4px;}
+.page-actions{display:flex;gap:10px;}
+.btn{display:flex;align-items:center;gap:7px;padding:9px 18px;border-radius:9px;font-family:"Cairo",sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all 0.2s;}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);box-shadow:0 4px 14px rgba(165,131,73,0.38);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(165,131,73,0.48);}
+.btn-outline{background:var(--white);color:var(--navy);border:1.5px solid var(--grey-light);}
+.btn-outline:hover{border-color:var(--gold);}
+.btn-gold-outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold);font-family:"Cairo",sans-serif;font-size:13px;font-weight:600;padding:9px 18px;border-radius:9px;cursor:pointer;transition:all 0.2s;}
+.btn-gold-outline:hover{background:var(--gold);color:white;}
+
+.crisis-banner{background:linear-gradient(135deg,#6B1010,#9E1B1B);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;gap:16px;color:white;box-shadow:0 6px 24px rgba(192,57,43,0.32);cursor:pointer;margin-bottom:20px;transition:transform 0.2s;animation:fadeUp 0.5s ease both;}
+.crisis-banner:hover{transform:translateY(-2px);}
+.crisis-icon{width:46px;height:46px;background:rgba(255,255,255,0.14);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;animation:pulse 1.5s infinite;}
+.crisis-body{flex:1;}
+.crisis-label{font-size:9.5px;letter-spacing:1.5px;opacity:0.72;text-transform:uppercase;margin-bottom:3px;}
+.crisis-title{font-size:14px;font-weight:700;}
+.crisis-sub{font-size:11px;opacity:0.72;margin-top:2px;}
+
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;animation:fadeUp 0.5s ease 0.1s both;}
+.quick-card{background:var(--white);border-radius:var(--r);padding:16px 14px;box-shadow:var(--shadow-sm);border:1px solid var(--grey-light);cursor:pointer;transition:all 0.2s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px;}
+.quick-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--gold);}
+.quick-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;}
+.quick-label{font-size:12px;font-weight:700;color:var(--navy);line-height:1.3;}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;animation:fadeUp 0.5s ease 0.15s both;}
+.stat-card{background:var(--white);border-radius:var(--r);padding:20px 20px 16px;box-shadow:var(--shadow-sm);border:1px solid var(--grey-light);position:relative;overflow:hidden;transition:all 0.25s;}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.stat-card::before{content:"";position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 var(--r) var(--r) 0;}
+.stat-card.gold::before{background:var(--gold);}
+.stat-card.blue::before{background:var(--blue);}
+.stat-card.green::before{background:var(--green);}
+.stat-card.red::before{background:var(--red);}
+.stat-icon-wrap{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px;}
+.stat-card.gold .stat-icon-wrap{background:rgba(165,131,73,0.12);}
+.stat-card.blue .stat-icon-wrap{background:rgba(41,128,185,0.1);}
+.stat-card.green .stat-icon-wrap{background:rgba(39,174,96,0.1);}
+.stat-card.red .stat-icon-wrap{background:rgba(192,57,43,0.1);}
+.stat-value{font-size:30px;font-weight:900;color:var(--navy);line-height:1;margin-bottom:5px;letter-spacing:-1px;}
+.stat-label{font-size:12px;color:var(--grey);font-weight:500;}
+.stat-change{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;margin-top:9px;}
+.stat-change.up{background:rgba(39,174,96,0.1);color:var(--green);}
+.stat-change.down{background:rgba(192,57,43,0.1);color:var(--red);}
+
+.tab-bar{display:flex;gap:3px;background:var(--grey-light);border-radius:9px;padding:3px;width:fit-content;margin-bottom:18px;}
+.tab{padding:7px 16px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.2s;color:var(--grey);}
+.tab.active{background:var(--white);color:var(--navy);box-shadow:var(--shadow-sm);}
+
+.content-grid{display:grid;grid-template-columns:1fr 1fr 320px;gap:18px;animation:fadeUp 0.5s ease 0.2s both;}
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--grey-light);overflow:hidden;}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--grey-light);}
+.card-title{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;}
+.card-title-icon{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:12px;color:white;}
+.card-link{font-size:11.5px;color:var(--gold);text-decoration:none;font-weight:600;cursor:pointer;}
+.card-body{padding:0;}
+
+.inquiry-item{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--grey-light);transition:background 0.15s;cursor:pointer;}
+.inquiry-item:hover{background:var(--off-white);}
+.inquiry-item:last-child{border-bottom:none;}
+.inq-avatar{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;color:white;}
+.inq-body{flex:1;min-width:0;}
+.inq-title{font-size:12.5px;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.inq-meta{font-size:10.5px;color:var(--grey);margin-top:2px;}
+.status-pill{padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;flex-shrink:0;}
+.pill-new{background:rgba(41,128,185,0.1);color:var(--blue);}
+.pill-review{background:rgba(165,131,73,0.12);color:#7a5e28;}
+.pill-pending{background:rgba(192,57,43,0.1);color:var(--red);}
+.pill-done{background:rgba(39,174,96,0.1);color:#1a7a40;}
+.pill-draft{background:rgba(136,152,176,0.12);color:var(--grey);}
+.priority-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dot-urgent{background:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,0.2);animation:pulse 1.5s infinite;}
+.dot-high{background:var(--orange);}
+.dot-normal{background:var(--blue);}
+.dot-low{background:var(--grey);}
+.sla-bar{height:5px;background:var(--grey-light);border-radius:3px;overflow:hidden;margin-top:5px;}
+.sla-fill{height:100%;border-radius:3px;}
+.sla-ok{background:var(--green);}
+.sla-warn{background:var(--orange);}
+.sla-over{background:var(--red);}
+
+.press-item{display:flex;gap:12px;padding:12px 20px;border-bottom:1px solid var(--grey-light);cursor:pointer;transition:background 0.15s;}
+.press-item:hover{background:var(--off-white);}
+.press-item:last-child{border-bottom:none;}
+.press-thumb{width:52px;height:52px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.press-body{flex:1;}
+.press-title{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.4;margin-bottom:4px;}
+.press-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.press-date{font-size:10.5px;color:var(--grey);}
+
+.side-col{display:flex;flex-direction:column;gap:18px;}
+.conf-item{display:flex;gap:12px;padding:11px 20px;border-bottom:1px solid var(--grey-light);align-items:flex-start;cursor:pointer;transition:background 0.15s;}
+.conf-item:hover{background:var(--off-white);}
+.conf-item:last-child{border-bottom:none;}
+.conf-date-box{width:42px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;color:white;}
+.conf-day{font-size:17px;font-weight:900;line-height:1;}
+.conf-month{font-size:8.5px;font-weight:600;opacity:0.85;}
+.conf-body{flex:1;}
+.conf-title{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:3px;line-height:1.3;}
+.conf-info{font-size:10.5px;color:var(--grey);display:flex;flex-direction:column;gap:2px;}
+.conf-reg{font-size:10.5px;font-weight:700;color:var(--green);margin-top:4px;}
+
+.alert-strip{display:flex;align-items:flex-start;gap:11px;padding:13px 16px;border-radius:11px;}
+.alert-strip.crisis{background:rgba(192,57,43,0.06);border:1px solid rgba(192,57,43,0.2);}
+.alert-title{font-size:12.5px;font-weight:700;color:var(--red);margin-bottom:3px;}
+.alert-text{font-size:11.5px;color:#7A1A1E;line-height:1.5;}
+.alert-time{font-size:10px;color:var(--grey);white-space:nowrap;}
+
+.activity-item{display:flex;gap:10px;padding:10px 20px;border-bottom:1px solid var(--grey-light);font-size:11.5px;color:var(--text-mid);}
+.activity-item:last-child{border-bottom:none;}
+.act-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.act-time{color:var(--grey);font-size:9.5px;}
+
+.donut-wrap{padding:20px;display:flex;align-items:center;gap:24px;}
+.donut-legend{flex:1;}
+.legend-item{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:12.5px;}
+.legend-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0;}
+.legend-label{color:var(--text-mid);flex:1;}
+.legend-val{font-weight:700;color:var(--navy);}
+
+.mini-table{width:100%;border-collapse:collapse;}
+.mini-table th{background:var(--off-white);font-size:10.5px;font-weight:700;color:var(--grey);padding:10px 16px;text-align:right;letter-spacing:0.4px;}
+.mini-table td{font-size:12.5px;color:var(--navy);padding:11px 16px;border-top:1px solid var(--grey-light);}
+.mini-table tr:hover td{background:var(--off-white);}
+.media-logo{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;}
+
+/* ===== REGISTRATION PAGE ===== */
+.reg-page{min-height:calc(100vh - 80px);background:var(--off-white);padding:0;}
+.reg-hero{
+  background:linear-gradient(135deg,#a58349 0%,#b8944f 50%,#c9a55a 100%);
+  padding:40px 40px 60px;
+  position:relative;overflow:hidden;
+}
+.reg-hero::before{
+  content:"";position:absolute;top:-60px;left:-60px;
+  width:300px;height:300px;border-radius:50%;
+  background:rgba(255,255,255,0.06);
+}
+.reg-hero::after{
+  content:"";position:absolute;bottom:-80px;right:10%;
+  width:400px;height:400px;border-radius:50%;
+  background:rgba(255,255,255,0.04);
+}
+.reg-hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1;}
+.reg-breadcrumb{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.7);font-size:12px;margin-bottom:20px;}
+.reg-breadcrumb span{cursor:pointer;}
+.reg-breadcrumb span:hover{color:white;}
+.reg-breadcrumb .sep{opacity:0.5;}
+.reg-hero-title{color:white;font-size:28px;font-weight:900;margin-bottom:10px;letter-spacing:-0.5px;}
+.reg-hero-sub{color:rgba(255,255,255,0.82);font-size:14px;line-height:1.7;max-width:620px;}
+.reg-steps{display:flex;gap:0;margin-top:32px;}
+.reg-step{display:flex;align-items:center;gap:10px;flex:1;}
+.step-circle{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,0.2);
+  border:2px solid rgba(255,255,255,0.5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:white;flex-shrink:0;
+  transition:all 0.3s;
+}
+.step-circle.done{background:rgba(255,255,255,0.9);color:var(--gold);}
+.step-circle.active{background:white;color:var(--gold);border-color:white;box-shadow:0 0 0 4px rgba(255,255,255,0.25);}
+.step-label{color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;}
+.step-label.active{color:white;}
+.step-line{flex:1;height:2px;background:rgba(255,255,255,0.2);margin:0 8px;}
+.step-line.done{background:rgba(255,255,255,0.7);}
+
+.reg-body{max-width:860px;margin:-28px auto 0;padding:0 0 60px;position:relative;z-index:2;}
+.reg-section{background:white;border-radius:16px;box-shadow:var(--shadow-md);margin-bottom:20px;overflow:hidden;}
+.reg-section-header{
+  display:flex;align-items:center;gap:14px;
+  padding:20px 28px;
+  background:linear-gradient(135deg,rgba(165,131,73,0.06),rgba(165,131,73,0.02));
+  border-bottom:1px solid var(--grey-light);
+}
+.reg-section-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:white;flex-shrink:0;
+}
+.reg-section-title{font-size:16px;font-weight:800;color:var(--navy);}
+.reg-section-sub{font-size:12px;color:var(--grey);margin-top:2px;}
+.reg-section-body{padding:28px;}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:12px;font-weight:700;color:var(--navy);}
+.form-label .req{color:var(--red);margin-right:2px;}
+.form-label .opt{color:var(--grey);font-weight:400;font-size:11px;margin-right:4px;}
+.form-input,.form-select,.form-textarea{
+  border:1.5px solid var(--grey-light);border-radius:10px;
+  padding:10px 14px;font-family:"Cairo",sans-serif;
+  font-size:13px;color:var(--navy);background:var(--white);
+  outline:none;transition:border-color 0.2s,box-shadow 0.2s;width:100%;
+  appearance:none;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--gold);box-shadow:0 0 0 3px rgba(165,131,73,0.12);
+}
+.form-input::placeholder{color:var(--grey);}
+.form-textarea{resize:vertical;min-height:80px;}
+.form-hint{font-size:10.5px;color:var(--grey);margin-top:2px;}
+
+/* CHECKBOX GROUP */
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+.check-item{display:flex;align-items:center;gap:9px;padding:10px 14px;border:1.5px solid var(--grey-light);border-radius:9px;cursor:pointer;transition:all 0.2s;font-size:12.5px;color:var(--text-mid);}
+.check-item:hover{border-color:var(--gold);background:rgba(165,131,73,0.04);}
+.check-item input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;cursor:pointer;flex-shrink:0;}
+.check-item.checked{border-color:var(--gold);background:rgba(165,131,73,0.07);color:var(--navy);font-weight:600;}
+
+/* UPLOAD ZONE */
+.upload-zone{
+  border:2px dashed var(--grey-light);border-radius:12px;
+  padding:24px 20px;text-align:center;cursor:pointer;
+  transition:all 0.2s;background:var(--off-white);
+}
+.upload-zone:hover{border-color:var(--gold);background:rgba(165,131,73,0.04);}
+.upload-zone.has-file{border-color:var(--green);background:rgba(39,174,96,0.04);}
+.upload-icon{font-size:28px;margin-bottom:8px;}
+.upload-label{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px;}
+.upload-sub{font-size:11px;color:var(--grey);}
+.upload-zone input[type=file]{display:none;}
+.upload-filename{font-size:12px;color:var(--green);font-weight:600;margin-top:6px;display:none;}
+.upload-zone.has-file .upload-filename{display:block;}
+
+/* FORM FOOTER */
+.reg-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 28px;background:var(--off-white);
+  border-top:1px solid var(--grey-light);
+}
+.reg-footer-note{font-size:12px;color:var(--grey);display:flex;align-items:center;gap:6px;}
+
+/* TERMS */
+.terms-box{
+  background:rgba(165,131,73,0.05);border:1px solid rgba(165,131,73,0.2);
+  border-radius:10px;padding:16px 18px;
+  display:flex;align-items:flex-start;gap:12px;
+  cursor:pointer;margin-top:4px;transition:all 0.2s;
+}
+.terms-box:hover{background:rgba(165,131,73,0.08);}
+.terms-box input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;flex-shrink:0;margin-top:1px;}
+.terms-text{font-size:12.5px;color:var(--text-mid);line-height:1.6;}
+.terms-text a{color:var(--gold);text-decoration:none;font-weight:600;}
+
+/* SUCCESS OVERLAY */
+.success-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(26,46,74,0.6);backdrop-filter:blur(6px);
+  z-index:2000;align-items:center;justify-content:center;
+}
+.success-overlay.open{display:flex;animation:fadeIn 0.3s ease;}
+.success-card{
+  background:white;border-radius:24px;padding:48px 44px;
+  text-align:center;max-width:480px;width:90%;
+  box-shadow:0 30px 80px rgba(26,46,74,0.3);
+  animation:slideUp 0.35s ease;
+}
+.success-icon{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green),#2ECC71);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;margin:0 auto 20px;
+  box-shadow:0 8px 24px rgba(39,174,96,0.35);
+}
+.success-title{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:10px;}
+.success-sub{font-size:14px;color:var(--grey);line-height:1.7;margin-bottom:8px;}
+.success-ref{
+  background:var(--off-white);border-radius:10px;padding:12px 20px;
+  font-size:14px;font-weight:700;color:var(--gold);
+  border:1px solid var(--grey-light);margin:16px 0 24px;
+  letter-spacing:1px;
+}
+.success-note{font-size:12px;color:var(--grey);margin-bottom:24px;line-height:1.6;}
+
+/* NOTIF PANEL */
+.notif-panel{position:fixed;top:88px;left:18px;width:330px;background:var(--white);border-radius:var(--r);box-shadow:var(--shadow-lg);border:1px solid var(--grey-light);z-index:500;display:none;max-height:460px;overflow-y:auto;}
+.notif-panel.open{display:block;animation:slideIn 0.22s ease;}
+.notif-panel-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--grey-light);font-size:13px;font-weight:700;color:var(--navy);position:sticky;top:0;background:white;}
+.mark-all{font-size:11.5px;color:var(--gold);font-weight:600;cursor:pointer;}
+.notif-item{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--grey-light);cursor:pointer;transition:background 0.15s;}
+.notif-item:hover{background:var(--off-white);}
+.notif-item:last-child{border-bottom:none;}
+.notif-item.unread{background:rgba(165,131,73,0.04);}
+.notif-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.notif-text{font-size:11.5px;color:var(--text-mid);line-height:1.5;flex:1;}
+.notif-text strong{color:var(--navy);}
+.notif-time{font-size:9.5px;color:var(--grey);margin-top:3px;}
+.notif-unread-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;flex-shrink:0;margin-top:6px;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,46,74,0.5);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;animation:fadeIn 0.2s ease;}
+.modal{background:var(--white);border-radius:18px;width:92%;max-width:540px;max-height:88vh;overflow-y:auto;box-shadow:0 28px 70px rgba(26,46,74,0.28);animation:slideUp 0.3s ease;}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px 26px;border-bottom:1px solid var(--grey-light);position:sticky;top:0;background:white;z-index:2;}
+.modal-title{font-size:17px;font-weight:800;color:var(--navy);}
+.modal-close{width:34px;height:34px;border-radius:7px;background:var(--grey-light);border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.modal-close:hover{background:#dde3ee;}
+.modal-body{padding:26px;}
+.modal-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-footer{display:flex;gap:9px;margin-top:20px;justify-content:flex-end;}
+
+/* LTR */
+body.ltr .user-info{text-align:left;}
+body.ltr .nav-badge{margin-right:0;margin-left:auto;}
+body.ltr .mini-table th{text-align:left;}
+body.ltr .stat-card::before{left:0;right:auto;border-radius:var(--r) 0 0 var(--r);}
+body.ltr .notif-panel{left:auto;right:18px;}
+body.ltr .badge{left:auto;right:5px;}
+body.ltr .reg-hero::before{right:-60px;left:auto;}
+body.ltr .reg-hero::after{left:10%;right:auto;}
+
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.45}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:1200px){.content-grid{grid-template-columns:1fr 1fr}.side-col{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{display:none}.stats-grid,.quick-grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.side-col{display:flex;flex-direction:column}.topbar-center{display:none}.form-grid,.form-grid-3{grid-template-columns:1fr}.check-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="appBody">
+
+<div class="app-shell">
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-logo">
+      <img src="data:image/png;base64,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" alt="شعار الهيئة" />
+    </div>
+    <div class="brand-divider"></div>
+    <div class="brand-name" id="brandNameEl">
+      الهيئة الاتحادية للهوية والجنسية والجمارك وأمن المنافذ
+      <span id="brandSubEl">منصة العلاقات الإعلامية</span>
+    </div>
+  </div>
+
+  <div class="topbar-center">
+    <div class="search-bar">
+      <span style="color:rgba(255,255,255,0.65);">🔍</span>
+      <input type="text" id="searchInput" placeholder="البحث في المنصة..." />
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN 🌐</button>
+    <button class="topbar-btn" onclick="toggleNotif()">🔔<span class="badge">7</span></button>
+    <button class="topbar-btn">⚙️</button>
+    <div class="user-chip">
+      <div class="user-info">
+        <div class="user-name" id="userNameEl">إيمان صفوت</div>
+        <div class="user-role" id="userRoleEl">فريق الاتصال الحكومي</div>
+      </div>
+      <div class="user-avatar">إ</div>
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="nav-section">
+    <div class="nav-section-title">الرئيسية</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">🏠</div><span>لوحة التحكم</span>
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">المحتوى الإعلامي</div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">📰</div><span>الأخبار والإعلانات</span>
+      <span class="nav-badge">12</span>
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">📋</div><span>البيانات الصحفية</span>
+      <span class="nav-badge red">5</span>
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">🗂️</div><span>مركز المواد الإعلامية</span>
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">التفاعل الإعلامي</div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">💬</div><span>الاستفسارات الإعلامية</span>
+      <span class="nav-badge red">23</span>
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">🎙️</div><span>طلبات المقابلات</span>
+      <span class="nav-badge red">8</span>
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">🎤</div><span>المؤتمرات الصحفية</span>
+      <span class="nav-badge green">2</span>
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">الإدارة والبيانات</div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">🚨</div><span>مركز إدارة الأزمات</span>
+      <span class="nav-badge red">1</span>
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">📊</div><span>قاعدة بيانات الإعلام</span>
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">📈</div><span>التقارير والمؤشرات</span>
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">الإدارة</div>
+    <div class="nav-item" onclick="showPage('register',this)">
+      <div class="nav-icon">📝</div><span>تسجيل وسائل الإعلام</span>
+      <span class="nav-badge red">3</span>
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">⚙️</div><span>الإعدادات العامة</span>
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard',this)">
+      <div class="nav-icon">📁</div><span>سجل التدقيق</span>
+    </div>
+  </div>
+</nav>
+
+<!-- DASHBOARD PAGE -->
+<main class="main active" id="pageDashboard">
+  <div class="page-header">
+    <div>
+      <div class="page-title">لوحة التحكم الرئيسية</div>
+      <div class="page-subtitle">الإثنين، 7 أبريل 2025 — آخر تحديث منذ 3 دقائق</div>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-outline">⬇️ تصدير التقرير</button>
+      <button class="btn btn-primary" onclick="openModal('inquiry')">+ استفسار جديد</button>
+    </div>
+  </div>
+
+  <div class="crisis-banner">
+    <div class="crisis-icon">🚨</div>
+    <div class="crisis-body">
+      <div class="crisis-label">أزمة نشطة الآن</div>
+      <div class="crisis-title">أزمة إعلامية: تداول معلومات مغلوطة حول الخدمات الرقمية</div>
+      <div class="crisis-sub">مستوى الخطورة: عالٍ · تم التفعيل منذ 4 ساعات · المتحدث: أ. سالم المعلا</div>
+    </div>
+    <div style="font-size:19px;opacity:0.5;">←</div>
+  </div>
+
+  <div class="quick-grid">
+    <div class="quick-card" onclick="openModal('inquiry')">
+      <div class="quick-icon" style="background:rgba(41,128,185,0.1);">💬</div>
+      <div class="quick-label">استفسار إعلامي جديد</div>
+    </div>
+    <div class="quick-card" onclick="openModal('press')">
+      <div class="quick-icon" style="background:rgba(165,131,73,0.12);">📋</div>
+      <div class="quick-label">إضافة بيان صحفي</div>
+    </div>
+    <div class="quick-card" onclick="showPage('register',null)">
+      <div class="quick-icon" style="background:rgba(39,174,96,0.1);">📝</div>
+      <div class="quick-label">تسجيل وسيلة إعلام جديدة</div>
+    </div>
+    <div class="quick-card">
+      <div class="quick-icon" style="background:rgba(192,57,43,0.1);">🎙️</div>
+      <div class="quick-label">طلب مقابلة أو تصريح</div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card gold"><div class="stat-icon-wrap">📰</div><div class="stat-value">142</div><div class="stat-label">إجمالي الأخبار المنشورة</div><div class="stat-change up">↑ 18% هذا الشهر</div></div>
+    <div class="stat-card blue"><div class="stat-icon-wrap">💬</div><div class="stat-value">87</div><div class="stat-label">استفسار إعلامي نشط</div><div class="stat-change down">↑ 12 عاجل</div></div>
+    <div class="stat-card green"><div class="stat-icon-wrap">✅</div><div class="stat-value">94%</div><div class="stat-label">نسبة الالتزام بـ SLA</div><div class="stat-change up">↑ 6% الشهر الماضي</div></div>
+    <div class="stat-card red"><div class="stat-icon-wrap">🏢</div><div class="stat-value">318</div><div class="stat-label">وسيلة إعلام معتمدة</div><div class="stat-change up">↑ 24 جديدة</div></div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab active" onclick="setTab(this)">الاستفسارات الإعلامية</div>
+    <div class="tab" onclick="setTab(this)">البيانات الصحفية</div>
+    <div class="tab" onclick="setTab(this)">نشاط المؤسسات</div>
+  </div>
+
+  <div class="content-grid">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><div class="card-title-icon">💬</div>الاستفسارات المفتوحة</div>
+        <a class="card-link">عرض الكل (87)</a>
+      </div>
+      <div class="card-body">
+        <div class="inquiry-item"><div class="priority-dot dot-urgent"></div><div class="inq-avatar" style="background:#C0392B;">ج</div><div class="inq-body"><div class="inq-title">طلب تعليق عاجل حول قرار رسوم الخدمات الإلكترونية</div><div class="inq-meta">جريدة الخليج · منذ 35 دقيقة · #INQ-0847</div><div class="sla-bar"><div class="sla-fill sla-over" style="width:90%"></div></div></div><div class="status-pill pill-pending">عاجل</div></div>
+        <div class="inquiry-item"><div class="priority-dot dot-high"></div><div class="inq-avatar" style="background:#2980B9;">ب</div><div class="inq-body"><div class="inq-title">استفسار حول إطلاق منصة خدمة المتعاملين الجديدة</div><div class="inq-meta">قناة بينونة · منذ 2 ساعة · #INQ-0846</div><div class="sla-bar"><div class="sla-fill sla-warn" style="width:60%"></div></div></div><div class="status-pill pill-review">قيد المراجعة</div></div>
+        <div class="inquiry-item"><div class="priority-dot dot-normal"></div><div class="inq-avatar" style="background:#16A085;">و</div><div class="inq-body"><div class="inq-title">طلب إحصاءات حول الخدمات الرقمية لعام 2024</div><div class="inq-meta">وكالة وام · منذ 5 ساعات · #INQ-0844</div><div class="sla-bar"><div class="sla-fill sla-ok" style="width:30%"></div></div></div><div class="status-pill pill-new">جديد</div></div>
+        <div class="inquiry-item"><div class="priority-dot dot-normal"></div><div class="inq-avatar" style="background:#8E44AD;">ع</div><div class="inq-body"><div class="inq-title">طلب مقابلة مع المتحدث الرسمي — مبادرة الاستدامة</div><div class="inq-meta">العربية نت · منذ أمس · #INQ-0841</div><div class="sla-bar"><div class="sla-fill sla-ok" style="width:20%"></div></div></div><div class="status-pill pill-review">محال للمتحدث</div></div>
+        <div class="inquiry-item"><div class="priority-dot dot-low"></div><div class="inq-avatar" style="background:#27AE60;">ا</div><div class="inq-body"><div class="inq-title">استفسار حول آلية تقديم الشكاوى الإلكترونية</div><div class="inq-meta">الاتحاد · منذ يومين · #INQ-0839</div><div class="sla-bar"><div class="sla-fill sla-ok" style="width:15%"></div></div></div><div class="status-pill pill-done">تم الرد</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><div class="card-title-icon">📋</div>أحدث البيانات الصحفية</div>
+        <a class="card-link">عرض الكل</a>
+      </div>
+      <div class="card-body">
+        <div class="press-item"><div class="press-thumb" style="background:rgba(165,131,73,0.1);">📢</div><div class="press-body"><div class="press-title">الهيئة تطلق منظومة متكاملة لتقديم الخدمات الرقمية الذكية</div><div class="press-meta"><span class="press-date">📅 5 أبريل 2025</span><span class="status-pill pill-done">منشور</span><span class="press-date">👁️ 1,240</span></div></div></div>
+        <div class="press-item"><div class="press-thumb" style="background:rgba(41,128,185,0.1);">🏆</div><div class="press-body"><div class="press-title">الهيئة تحقق المركز الأول في مؤشر جودة الخدمات الحكومية 2025</div><div class="press-meta"><span class="press-date">📅 2 أبريل 2025</span><span class="status-pill pill-done">منشور</span><span class="press-date">👁️ 3,870</span></div></div></div>
+        <div class="press-item"><div class="press-thumb" style="background:rgba(39,174,96,0.1);">🤝</div><div class="press-body"><div class="press-title">توقيع مذكرة تفاهم مع الهيئة الاتحادية للموارد البشرية</div><div class="press-meta"><span class="press-date">📅 28 مارس</span><span class="status-pill pill-done">منشور</span><span class="press-date">👁️ 2,100</span></div></div></div>
+        <div class="press-item"><div class="press-thumb" style="background:rgba(192,57,43,0.07);">🎓</div><div class="press-body"><div class="press-title">إطلاق برنامج التميز لتطوير الكفاءات الوطنية في الهيئة</div><div class="press-meta"><span class="press-date">📅 22 مارس</span><span class="status-pill pill-review">بانتظار الاعتماد</span></div></div></div>
+        <div class="press-item"><div class="press-thumb" style="background:rgba(142,68,173,0.08);">💡</div><div class="press-body"><div class="press-title">نتائج استطلاع رضا المتعاملين للربع الأول 2025</div><div class="press-meta"><span class="press-date">📅 18 مارس</span><span class="status-pill pill-draft">مسودة</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="side-col">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="card-title-icon">🎤</div>المؤتمرات القادمة</div><a class="card-link">الكل</a></div>
+        <div class="card-body">
+          <div class="conf-item"><div class="conf-date-box"><div class="conf-day">12</div><div class="conf-month">أبريل</div></div><div class="conf-body"><div class="conf-title">مؤتمر إطلاق استراتيجية الرقمنة 2030</div><div class="conf-info"><span>🕙 10:00 ص — إنتركونتيننتال</span><span>👥 47 / 80 مدعو</span></div><div class="conf-reg">● مفتوح للتسجيل</div></div></div>
+          <div class="conf-item"><div class="conf-date-box"><div class="conf-day">19</div><div class="conf-month">أبريل</div></div><div class="conf-body"><div class="conf-title">إحاطة إعلامية — نتائج الربع الأول</div><div class="conf-info"><span>🕑 2:00 م — المقر الرئيسي</span><span>👥 18 / 35 مدعو</span></div><div class="conf-reg" style="color:var(--orange);">● جارٍ التنظيم</div></div></div>
+        </div>
+      </div>
+      <div class="alert-strip crisis"><span style="font-size:18px;">⚠️</span><div style="flex:1"><div class="alert-title">3 استفسارات تجاوزت مدة SLA</div><div class="alert-text">الاستفسار #INQ-0847 تجاوز الحد بـ 4 ساعات.</div></div><div class="alert-time">18د</div></div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="card-title-icon">📁</div>آخر الأنشطة</div></div>
+        <div class="card-body">
+          <div class="activity-item"><div class="act-dot" style="background:var(--blue);"></div><div style="flex:1">اعتماد <strong>سكاي نيوز عربية</strong><div class="act-time">12 دقيقة</div></div></div>
+          <div class="activity-item"><div class="act-dot" style="background:var(--gold);"></div><div style="flex:1">رد على #INQ-0845 من <strong>وكالة WAM</strong><div class="act-time">28 دقيقة</div></div></div>
+          <div class="activity-item"><div class="act-dot" style="background:var(--green);"></div><div style="flex:1">نشر بيان: <strong>استراتيجية الرقمنة 2030</strong><div class="act-time">ساعة</div></div></div>
+          <div class="activity-item"><div class="act-dot" style="background:var(--red);"></div><div style="flex:1">تفعيل <strong>أزمة إعلامية</strong><div class="act-time">4 ساعات</div></div></div>
+          <div class="activity-item"><div class="act-dot" style="background:#8E44AD;"></div><div style="flex:1">طلب اعتماد: <strong>مجلة اقتصاد الإمارات</strong><div class="act-time">5 ساعات</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="card-title-icon">📊</div>توزيع الاستفسارات</div></div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 120 120" width="100" height="100" style="flex-shrink:0">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#EDF0F5" stroke-width="16"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#2980B9" stroke-width="16" stroke-dasharray="115 174" stroke-dashoffset="0" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#a58349" stroke-width="16" stroke-dasharray="69 220" stroke-dashoffset="-115" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#27AE60" stroke-width="16" stroke-dasharray="52 237" stroke-dashoffset="-184" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#C0392B" stroke-width="16" stroke-dasharray="35 254" stroke-dashoffset="-236" stroke-linecap="round"/>
+            <text x="60" y="55" text-anchor="middle" font-size="14" font-weight="900" fill="#1a2e4a" font-family="Cairo">87</text>
+            <text x="60" y="68" text-anchor="middle" font-size="7" fill="#8898B0" font-family="Cairo">استفسار</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#2980B9"></div><div class="legend-label">استفسار عام</div><div class="legend-val">40</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#a58349"></div><div class="legend-label">طلب تعليق</div><div class="legend-val">24</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#27AE60"></div><div class="legend-label">طلب تصريح</div><div class="legend-val">18</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#C0392B"></div><div class="legend-label">عاجل</div><div class="legend-val">12</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <div class="card-header"><div class="card-title"><div class="card-title-icon">🏢</div>قاعدة بيانات وسائل الإعلام</div><div style="display:flex;gap:8px;"><button class="btn btn-outline" style="padding:6px 13px;font-size:11.5px;">⬇️ Excel</button><a class="card-link">الكل (318)</a></div></div>
+    <div class="card-body">
+      <table class="mini-table">
+        <thead><tr><th>المؤسسة الإعلامية</th><th>النوع</th><th>الدولة</th><th>آخر تواصل</th><th>استفسارات</th><th>الحالة</th></tr></thead>
+        <tbody>
+          <tr><td><div style="display:flex;align-items:center;gap:9px"><div class="media-logo" style="background:#C0392B">و</div>وكالة أنباء الإمارات (WAM)</div></td><td>وكالة أنباء</td><td>🇦🇪 الإمارات</td><td>اليوم</td><td><span class="nav-badge red">12</span></td><td><span class="status-pill pill-done">نشطة</span></td></tr>
+          <tr><td><div style="display:flex;align-items:center;gap:9px"><div class="media-logo" style="background:#2471A3">ب</div>قناة بينونة</div></td><td>قناة تلفزيونية</td><td>🇦🇪 الإمارات</td><td>منذ يومين</td><td><span class="nav-badge red">8</span></td><td><span class="status-pill pill-done">نشطة</span></td></tr>
+          <tr><td><div style="display:flex;align-items:center;gap:9px"><div class="media-logo" style="background:#1A5276">س</div>سكاي نيوز عربية</div></td><td>قناة تلفزيونية</td><td>🇦🇪 الإمارات</td><td>أمس</td><td><span class="nav-badge red">5</span></td><td><span class="status-pill pill-done">نشطة</span></td></tr>
+          <tr><td><div style="display:flex;align-items:center;gap:9px"><div class="media-logo" style="background:#117A65">ج</div>جريدة الخليج</div></td><td>صحيفة</td><td>🇦🇪 الإمارات</td><td>اليوم</td><td><span class="nav-badge red">9</span></td><td><span class="status-pill pill-review">تحتاج تحديث</span></td></tr>
+          <tr><td><div style="display:flex;align-items:center;gap:9px"><div class="media-logo" style="background:#6C3483">ع</div>العربية نت</div></td><td>منصة رقمية</td><td>🇸🇦 السعودية</td><td>أسبوع</td><td><span class="nav-badge red">3</span></td><td><span class="status-pill pill-done">نشطة</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- REGISTRATION PAGE -->
+<main class="main" id="pageRegister">
+  <div class="reg-hero">
+    <div class="reg-hero-inner">
+      <div class="reg-breadcrumb">
+        <span onclick="showPage('dashboard',null)">🏠 لوحة التحكم</span>
+        <span class="sep">/</span>
+        <span style="color:white;font-weight:600;">تسجيل وسائل الإعلام</span>
+      </div>
+      <div class="reg-hero-title">📋 طلب تسجيل واعتماد وسيلة إعلام</div>
+      <div class="reg-hero-sub">يُتيح هذا النموذج لوسائل الإعلام والصحفيين التسجيل والحصول على الاعتماد الرسمي للوصول إلى خدمات المنصة الإعلامية للهيئة الاتحادية للهوية والجنسية والجمارك وأمن المنافذ.</div>
+      <div class="reg-steps">
+        <div class="reg-step">
+          <div class="step-circle active" id="step1circle">1</div>
+          <div class="step-label active" id="step1label">بيانات الجهة الإعلامية</div>
+          <div class="step-line" id="line1"></div>
+        </div>
+        <div class="reg-step">
+          <div class="step-circle" id="step2circle">2</div>
+          <div class="step-label" id="step2label">بيانات المستخدم</div>
+          <div class="step-line" id="line2"></div>
+        </div>
+        <div class="reg-step">
+          <div class="step-circle" id="step3circle">3</div>
+          <div class="step-label" id="step3label">اهتمامات التغطية</div>
+          <div class="step-line" id="line3"></div>
+        </div>
+        <div class="reg-step" style="flex:0">
+          <div class="step-circle" id="step4circle">4</div>
+          <div class="step-label" id="step4label">المرفقات</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reg-body" id="regFormBody">
+
+    <!-- STEP 1: ENTITY DATA -->
+    <div id="regStep1">
+      <!-- SECTION 1 -->
+      <div class="reg-section">
+        <div class="reg-section-header">
+          <div class="reg-section-icon">🏢</div>
+          <div>
+            <div class="reg-section-title">بيانات الجهة الإعلامية</div>
+            <div class="reg-section-sub">معلومات المؤسسة الإعلامية أو الجهة الصحفية</div>
+          </div>
+        </div>
+        <div class="reg-section-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label"><span class="req">*</span> اسم المؤسسة الإعلامية</label>
+              <input class="form-input" type="text" placeholder="أدخل الاسم الرسمي للمؤسسة الإعلامية..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> نوع الجهة الإعلامية</label>
+              <select class="form-select">
+                <option value="" disabled selected>اختر نوع الجهة...</option>
+                <option>صحيفة</option>
+                <option>قناة تلفزيونية</option>
+                <option>إذاعة</option>
+                <option>وكالة أنباء</option>
+                <option>منصة رقمية</option>
+                <option>مجلة</option>
+                <option>صحفي مستقل</option>
+                <option>جهة إعلامية أخرى</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> الدولة</label>
+              <select class="form-select">
+                <option value="" disabled selected>اختر الدولة...</option>
+                <option>الإمارات العربية المتحدة</option>
+                <option>المملكة العربية السعودية</option>
+                <option>قطر</option>
+                <option>الكويت</option>
+                <option>البحرين</option>
+                <option>عُمان</option>
+                <option>مصر</option>
+                <option>الأردن</option>
+                <option>لبنان</option>
+                <option>العراق</option>
+                <option>دولة أخرى</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> المدينة</label>
+              <input class="form-input" type="text" placeholder="مثال: أبوظبي، دبي، الشارقة..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">الموقع الإلكتروني</label>
+              <input class="form-input" type="url" placeholder="https://www.example.com" />
+              <div class="form-hint">رابط الموقع الرسمي للمؤسسة</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> البريد الإلكتروني الرسمي</label>
+              <input class="form-input" type="email" placeholder="info@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> رقم الهاتف الرئيسي</label>
+              <input class="form-input" type="tel" placeholder="+971-X-XXXXXXX" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-footer">
+        <div class="reg-footer-note">🔒 جميع البيانات محمية وسرية</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline" onclick="showPage('dashboard',null)">إلغاء</button>
+          <button class="btn btn-primary" onclick="goToStep(2)">التالي: بيانات المستخدم ←</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: USER DATA -->
+    <div id="regStep2" style="display:none">
+      <div class="reg-section">
+        <div class="reg-section-header">
+          <div class="reg-section-icon">👤</div>
+          <div>
+            <div class="reg-section-title">بيانات المستخدم المسؤول</div>
+            <div class="reg-section-sub">معلومات الشخص المسؤول عن الحساب في المنصة</div>
+          </div>
+        </div>
+        <div class="reg-section-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> الاسم الكامل</label>
+              <input class="form-input" type="text" placeholder="الاسم الرباعي كاملاً..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> المسمى الوظيفي</label>
+              <input class="form-input" type="text" placeholder="مثال: محرر أول، مراسل، رئيس تحرير..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> البريد الإلكتروني الشخصي</label>
+              <input class="form-input" type="email" placeholder="name@example.com" />
+              <div class="form-hint">سيُستخدم لتسجيل الدخول وإرسال بيانات الحساب</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> رقم الهاتف المتحرك</label>
+              <input class="form-input" type="tel" placeholder="+971-5X-XXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> رقم الهوية أو جواز السفر</label>
+              <input class="form-input" type="text" placeholder="أدخل رقم الهوية الوطنية أو جواز السفر..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">رقم البطاقة الإعلامية <span class="opt">(إن وجدت)</span></label>
+              <input class="form-input" type="text" placeholder="رقم البطاقة الصحفية المعتمدة..." />
+            </div>
+            <div class="form-group full">
+              <label class="form-label"><span class="req">*</span> لغة التواصل المفضلة</label>
+              <div style="display:flex;gap:14px;margin-top:4px;">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--text-mid);">
+                  <input type="radio" name="lang_pref" value="ar" checked style="accent-color:var(--gold);width:16px;height:16px;" /> العربية
+                </label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--text-mid);">
+                  <input type="radio" name="lang_pref" value="en" style="accent-color:var(--gold);width:16px;height:16px;" /> English
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-footer">
+        <div class="reg-footer-note">📋 الخطوة 2 من 4</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline" onclick="goToStep(1)">← السابق</button>
+          <button class="btn btn-primary" onclick="goToStep(3)">التالي: اهتمامات التغطية ←</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: COVERAGE INTERESTS -->
+    <div id="regStep3" style="display:none">
+      <div class="reg-section">
+        <div class="reg-section-header">
+          <div class="reg-section-icon">📡</div>
+          <div>
+            <div class="reg-section-title">اهتمامات التغطية الإعلامية</div>
+            <div class="reg-section-sub">اختر المجالات التي تهتم بتغطيتها — يمكن اختيار أكثر من خيار</div>
+          </div>
+        </div>
+        <div class="reg-section-body">
+          <div class="check-grid" id="coverageGrid">
+            <label class="check-item" onclick="toggleCheck(this)">
+              <input type="checkbox" /> 📰 أخبار عامة
+            </label>
+            <label class="check-item" onclick="toggleCheck(this)">
+              <input type="checkbox" /> 🎤 مؤتمرات صحفية
+            </label>
+            <label class="check-item" onclick="toggleCheck(this)">
+              <input type="checkbox" /> 📢 تصريحات رسمية
+            </label>
+            <label class="check-item" onclick="toggleCheck(this)">
+              <input type="checkbox" /> 🏛️ قضايا خدمية
+            </label>
+            <label class="check-item" onclick="toggleCheck(this)">
+              <input type="checkbox" /> 📣 حملات توعوية
+            </label>
+            <label class="check-item" onclick="toggleCheck(this)">
+              <input type="checkbox" /> 🚨 أزمات إعلامية
+            </label>
+            <label class="check-item" onclick="toggleCheck(this)">
+              <input type="checkbox" /> 🎙️ مقابلات
+            </label>
+            <label class="check-item" onclick="toggleCheck(this)">
+              <input type="checkbox" /> 🎊 فعاليات ومناسبات
+            </label>
+          </div>
+
+          <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--grey-light);">
+            <div class="form-group">
+              <label class="form-label">ملاحظات إضافية <span class="opt">(اختياري)</span></label>
+              <textarea class="form-textarea" placeholder="أي معلومات إضافية تودّ إضافتها حول طبيعة عملك أو اهتماماتك الإعلامية..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-footer">
+        <div class="reg-footer-note">📋 الخطوة 3 من 4</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline" onclick="goToStep(2)">← السابق</button>
+          <button class="btn btn-primary" onclick="goToStep(4)">التالي: رفع المرفقات ←</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: ATTACHMENTS + SUBMIT -->
+    <div id="regStep4" style="display:none">
+      <div class="reg-section">
+        <div class="reg-section-header">
+          <div class="reg-section-icon">📎</div>
+          <div>
+            <div class="reg-section-title">المرفقات الرسمية</div>
+            <div class="reg-section-sub">يُرجى رفع الوثائق المطلوبة لإتمام طلب الاعتماد — لن يكتمل التسجيل دون الوثائق الإلزامية</div>
+          </div>
+        </div>
+        <div class="reg-section-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> بطاقة العمل أو البطاقة الإعلامية</label>
+              <div class="upload-zone" onclick="triggerUpload('upload1')">
+                <input type="file" id="upload1" accept=".pdf,.jpg,.jpeg,.png" onchange="fileSelected(this,'zone1','fname1')" />
+                <div class="upload-icon">🪪</div>
+                <div class="upload-label">اضغط لرفع الملف</div>
+                <div class="upload-sub">PDF، JPG، PNG — حد أقصى 5MB</div>
+                <div class="upload-filename" id="fname1"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="req">*</span> كتاب رسمي أو ما يثبت الصفة</label>
+              <div class="upload-zone" onclick="triggerUpload('upload2')">
+                <input type="file" id="upload2" accept=".pdf,.jpg,.jpeg,.png" onchange="fileSelected(this,'zone2','fname2')" />
+                <div class="upload-icon">📄</div>
+                <div class="upload-label">اضغط لرفع الملف</div>
+                <div class="upload-sub">PDF، JPG، PNG — حد أقصى 5MB</div>
+                <div class="upload-filename" id="fname2"></div>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">شعار المؤسسة الإعلامية <span class="opt">(اختياري)</span></label>
+              <div class="upload-zone" onclick="triggerUpload('upload3')" style="padding:16px 20px;display:flex;align-items:center;gap:16px;text-align:right;">
+                <input type="file" id="upload3" accept=".jpg,.jpeg,.png,.svg" onchange="fileSelected(this,'zone3','fname3')" />
+                <div style="font-size:22px;">🖼️</div>
+                <div>
+                  <div class="upload-label" style="font-size:13px;">رفع شعار المؤسسة</div>
+                  <div class="upload-sub">JPG، PNG، SVG — حد أقصى 2MB</div>
+                  <div class="upload-filename" id="fname3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--grey-light);">
+            <label class="form-label" style="margin-bottom:10px;display:block;">صلاحيات الوصول المطلوبة بعد الاعتماد</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(39,174,96,0.06);border:1px solid rgba(39,174,96,0.2);border-radius:9px;font-size:12.5px;color:var(--text-mid);">
+                <span style="color:var(--green);font-size:16px;">✓</span> الاطلاع على الأخبار والبيانات المعتمدة
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(39,174,96,0.06);border:1px solid rgba(39,174,96,0.2);border-radius:9px;font-size:12.5px;color:var(--text-mid);">
+                <span style="color:var(--green);font-size:16px;">✓</span> تقديم استفسارات إعلامية وطلبات مقابلات
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(39,174,96,0.06);border:1px solid rgba(39,174,96,0.2);border-radius:9px;font-size:12.5px;color:var(--text-mid);">
+                <span style="color:var(--green);font-size:16px;">✓</span> تأكيد حضور المؤتمرات الصحفية
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(39,174,96,0.06);border:1px solid rgba(39,174,96,0.2);border-radius:9px;font-size:12.5px;color:var(--text-mid);">
+                <span style="color:var(--green);font-size:16px;">✓</span> تحديث البيانات الشخصية والمؤسسية
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(39,174,96,0.06);border:1px solid rgba(39,174,96,0.2);border-radius:9px;font-size:12.5px;color:var(--text-mid);">
+                <span style="color:var(--green);font-size:16px;">✓</span> تنزيل المواد الإعلامية المعتمدة
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(39,174,96,0.06);border:1px solid rgba(39,174,96,0.2);border-radius:9px;font-size:12.5px;color:var(--text-mid);">
+                <span style="color:var(--green);font-size:16px;">✓</span> الوصول إلى قاعدة البيانات الصحفية
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <div class="terms-box" onclick="toggleTerms(this)">
+              <input type="checkbox" id="termsCheck" />
+              <div class="terms-text">
+                أقرّ بأن جميع البيانات المُدخلة صحيحة ودقيقة، وأن الوثائق المرفقة تُعبّر عن هويتي الإعلامية الحقيقية. أوافق على
+                <a href="#">شروط الاستخدام</a> و<a href="#">سياسة الخصوصية</a> للمنصة، وعلى مراجعة طلبي من قِبل فريق الاتصال الحكومي في الهيئة.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-footer">
+        <div class="reg-footer-note">⚠️ سيتم مراجعة طلبك خلال 3 أيام عمل</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline" onclick="goToStep(3)">← السابق</button>
+          <button class="btn btn-primary" onclick="submitReg()" id="submitRegBtn" style="min-width:160px;">
+            📤 إرسال طلب الاعتماد
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end reg-body -->
+</main>
+
+</div><!-- end app-shell -->
+
+<!-- NOTIF PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header">الإشعارات (7 جديدة)<span class="mark-all">الكل كمقروء</span></div>
+  <div class="notif-item unread"><div class="notif-ic" style="background:rgba(192,57,43,0.1);">🚨</div><div class="notif-text"><strong>أزمة إعلامية نشطة</strong> — مستوى خطورة عالٍ<div class="notif-time">منذ 4 ساعات</div></div><div class="notif-unread-dot"></div></div>
+  <div class="notif-item unread"><div class="notif-ic" style="background:rgba(165,131,73,0.12);">💬</div><div class="notif-text"><strong>استفسار عاجل</strong> — جريدة الخليج #INQ-0847<div class="notif-time">منذ 35 دقيقة</div></div><div class="notif-unread-dot"></div></div>
+  <div class="notif-item unread"><div class="notif-ic" style="background:rgba(41,128,185,0.1);">📝</div><div class="notif-text"><strong>طلب تسجيل جديد</strong> — مجلة اقتصاد الإمارات<div class="notif-time">منذ 5 ساعات</div></div><div class="notif-unread-dot"></div></div>
+  <div class="notif-item"><div class="notif-ic" style="background:rgba(39,174,96,0.1);">✅</div><div class="notif-text">نشر بيان: <strong>استراتيجية الرقمنة 2030</strong><div class="notif-time">منذ ساعة</div></div></div>
+  <div class="notif-item"><div class="notif-ic" style="background:rgba(165,131,73,0.12);">🎤</div><div class="notif-text">تأكيد حضور <strong>47 وسيلة إعلام</strong> في مؤتمر 12 أبريل<div class="notif-time">منذ 3 ساعات</div></div></div>
+</div>
+
+<!-- MODAL INQUIRY -->
+<div class="modal-overlay" id="modalInquiry">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">💬 استفسار إعلامي جديد</div><button class="modal-close" onclick="closeModal('inquiry')">✕</button></div>
+    <div class="modal-body">
+      <div class="modal-form-grid">
+        <div class="form-group full"><label class="form-label"><span class="req">*</span> عنوان الاستفسار</label><input class="form-input" type="text" placeholder="عنوان الاستفسار..." /></div>
+        <div class="form-group"><label class="form-label">نوع الاستفسار</label><select class="form-select"><option>استفسار عام</option><option>طلب توضيح</option><option>طلب تعليق رسمي</option><option>طلب تصريح</option><option>استفسار عاجل</option><option>استفسار متعلق بأزمة</option></select></div>
+        <div class="form-group"><label class="form-label">درجة الأولوية</label><select class="form-select"><option>منخفضة</option><option>متوسطة</option><option selected>عالية</option><option>عاجلة</option></select></div>
+        <div class="form-group full"><label class="form-label"><span class="req">*</span> وصف الاستفسار</label><textarea class="form-textarea" placeholder="تفاصيل الاستفسار..."></textarea></div>
+        <div class="form-group"><label class="form-label">الجهة المتعلقة</label><input class="form-input" type="text" placeholder="إدارة أو قسم..." /></div>
+        <div class="form-group"><label class="form-label">الموعد النهائي للرد</label><input class="form-input" type="date" /></div>
+      </div>
+      <div class="form-footer"><button class="btn btn-outline" onclick="closeModal('inquiry')">إلغاء</button><button class="btn btn-primary" onclick="submitForm()">📤 إرسال</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRESS -->
+<div class="modal-overlay" id="modalPress">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">📋 إضافة بيان صحفي</div><button class="modal-close" onclick="closeModal('press')">✕</button></div>
+    <div class="modal-body">
+      <div class="modal-form-grid">
+        <div class="form-group full"><label class="form-label"><span class="req">*</span> عنوان البيان</label><input class="form-input" type="text" placeholder="عنوان البيان الصحفي..." /></div>
+        <div class="form-group full"><label class="form-label"><span class="req">*</span> نص البيان</label><textarea class="form-textarea" placeholder="اكتب نص البيان الصحفي..."></textarea></div>
+        <div class="form-group"><label class="form-label">تاريخ الإصدار</label><input class="form-input" type="date" /></div>
+        <div class="form-group"><label class="form-label">الحالة</label><select class="form-select"><option>مسودة</option><option>معتمد</option><option>منشور</option></select></div>
+        <div class="form-group full"><label class="form-label">المرفقات</label><input class="form-input" type="file" multiple /></div>
+      </div>
+      <div class="form-footer"><button class="btn btn-outline" onclick="closeModal('press')">إلغاء</button><button class="btn btn-outline">💾 مسودة</button><button class="btn btn-primary" onclick="submitForm()">📤 إرسال للاعتماد</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <div class="success-title">تم إرسال طلب الاعتماد بنجاح!</div>
+    <div class="success-sub">سيقوم فريق الاتصال الحكومي في الهيئة الاتحادية للهوية والجنسية والجمارك وأمن المنافذ بمراجعة طلبك والرد خلال 3 أيام عمل.</div>
+    <div class="success-ref" id="successRef">رقم المرجع: #REG-2025-0000</div>
+    <div class="success-note">ستصلك رسالة بريد إلكتروني على العنوان المُسجَّل تحتوي على تأكيد الطلب ورقم المرجع. في حال الرفض، ستتلقى إشعاراً ببيان سبب الرفض.</div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:10px;" onclick="closeSuccess()">العودة إلى لوحة التحكم</button>
+    <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="newReg()">تسجيل وسيلة إعلام أخرى</button>
+  </div>
+</div>
+
+<script>
+// ===== PAGE NAVIGATION =====
+function showPage(page, navEl) {
+  document.querySelectorAll(".main").forEach(m => m.classList.remove("active"));
+  document.getElementById("page" + page.charAt(0).toUpperCase() + page.slice(1)).classList.add("active");
+  if(navEl) {
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    navEl.classList.add("active");
+  }
+  if(page === "register") { goToStep(1); window.scrollTo(0,0); }
+}
+
+// ===== STEP NAVIGATION =====
+let currentStep = 1;
+function goToStep(n) {
+  for(let i=1;i<=4;i++){
+    const s = document.getElementById("regStep"+i);
+    if(s) s.style.display = (i===n) ? "block" : "none";
+    const c = document.getElementById("step"+i+"circle");
+    const l = document.getElementById("step"+i+"label");
+    if(!c) continue;
+    c.className = "step-circle" + (i < n ? " done" : i===n ? " active" : "");
+    if(l) l.className = "step-label" + (i===n ? " active" : "");
+    if(i < n && c) c.textContent = "✓";
+    else if(c) c.textContent = i;
+    const line = document.getElementById("line"+i);
+    if(line) line.className = "step-line" + (i < n ? " done" : "");
+  }
+  currentStep = n;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// ===== COVERAGE CHECKBOXES =====
+function toggleCheck(el) {
+  el.classList.toggle("checked");
+  const cb = el.querySelector("input[type=checkbox]");
+  if(cb) cb.checked = !cb.checked;
+}
+
+// ===== UPLOAD =====
+function triggerUpload(id) { document.getElementById(id).click(); }
+function fileSelected(input, zoneId, fnameId) {
+  const zone = input.closest(".upload-zone");
+  const fname = document.getElementById(fnameId);
+  if(input.files && input.files[0]) {
+    zone.classList.add("has-file");
+    fname.textContent = "✓ " + input.files[0].name;
+  }
+}
+
+// ===== TERMS =====
+function toggleTerms(el) {
+  const cb = el.querySelector("input[type=checkbox]");
+  cb.checked = !cb.checked;
+}
+
+// ===== SUBMIT REGISTRATION =====
+function submitReg() {
+  const btn = document.getElementById("submitRegBtn");
+  btn.textContent = "⏳ جارٍ الإرسال...";
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = "📤 إرسال طلب الاعتماد";
+    btn.disabled = false;
+    const ref = "#REG-2025-" + String(Math.floor(Math.random()*9000)+1000).padStart(4,"0");
+    document.getElementById("successRef").textContent = "رقم المرجع: " + ref;
+    document.getElementById("successOverlay").classList.add("open");
+  }, 1800);
+}
+
+function closeSuccess() {
+  document.getElementById("successOverlay").classList.remove("open");
+  showPage("dashboard", null);
+  document.querySelectorAll(".nav-item").forEach((n,i) => { if(i===0) n.classList.add("active"); else n.classList.remove("active"); });
+}
+
+function newReg() {
+  document.getElementById("successOverlay").classList.remove("open");
+  goToStep(1);
+}
+
+// ===== LANGUAGE TOGGLE =====
+let isArabic = true;
+const T = {
+  brandName: { ar:"الهيئة الاتحادية للهوية والجنسية والجمارك وأمن المنافذ", en:"Federal Authority for Identity, Citizenship, Customs & Port Security" },
+  brandSub: { ar:"منصة العلاقات الإعلامية", en:"Media Relations Platform" },
+  userName: { ar:"إيمان صفوت", en:"Eman Safwat" },
+  userRole: { ar:"فريق الاتصال الحكومي", en:"Government Communications Team" },
+  search: { ar:"البحث في المنصة...", en:"Search the platform..." }
+};
+
+function toggleLang() {
+  isArabic = !isArabic;
+  const body = document.getElementById("appBody");
+  const lang = isArabic ? "ar" : "en";
+  body.setAttribute("dir", isArabic ? "rtl" : "ltr");
+  if(isArabic) body.classList.remove("ltr"); else body.classList.add("ltr");
+  document.getElementById("langBtn").textContent = isArabic ? "EN 🌐" : "AR 🌐";
+  document.getElementById("brandNameEl").childNodes[0].textContent = T.brandName[lang];
+  document.getElementById("brandSubEl").textContent = T.brandSub[lang];
+  document.getElementById("userNameEl").textContent = T.userName[lang];
+  document.getElementById("userRoleEl").textContent = T.userRole[lang];
+  document.getElementById("searchInput").placeholder = T.search[lang];
+}
+
+// ===== NAV =====
+function highlightNav(el) {
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  el.classList.add("active");
+}
+
+// ===== TABS =====
+function setTab(el) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+}
+
+// ===== NOTIF =====
+function toggleNotif() { document.getElementById("notifPanel").classList.toggle("open"); }
+document.addEventListener("click", e => {
+  const p = document.getElementById("notifPanel");
+  if(!p.contains(e.target) && !e.target.closest(".topbar-btn")) p.classList.remove("open");
+});
+
+// ===== MODALS =====
+function openModal(type) {
+  document.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("open"));
+  const map = { inquiry:"modalInquiry", press:"modalPress" };
+  if(map[type]) document.getElementById(map[type]).classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(type) {
+  const map = { inquiry:"modalInquiry", press:"modalPress" };
+  if(map[type]) document.getElementById(map[type]).classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.querySelectorAll(".modal-overlay").forEach(o => {
+  o.addEventListener("click", e => { if(e.target===o) { o.classList.remove("open"); document.body.style.overflow=""; } });
+});
+
+// ===== TOAST =====
+function submitForm() {
+  document.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("open"));
+  document.body.style.overflow = "";
+  const t = document.createElement("div");
+  t.style.cssText = "position:fixed;bottom:26px;right:26px;z-index:9999;background:#1a2e4a;color:white;padding:13px 20px;border-radius:11px;font-family:Cairo,sans-serif;font-size:13px;font-weight:600;box-shadow:0 8px 28px rgba(26,46,74,0.3);border-right:4px solid #a58349;direction:rtl;";
+  t.textContent = "تم إرسال الطلب بنجاح ✅ — رقم المرجع: #" + (Math.floor(Math.random()*9000)+1000);
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity="0"; t.style.transition="opacity 0.4s"; setTimeout(()=>t.remove(),400); }, 3000);
+}
+</script>
+</body>
+</html>
